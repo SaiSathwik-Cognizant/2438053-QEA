@@ -1,0 +1,37 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example.myIde</groupId>
+    <artifactId>db-config</artifactId>
+    <version>1.0</version>
+    <packaging>pom</packaging>
+
+    <name>Database Configuration</name>
+
+    <properties>
+        <db.url>jdbc:mysql://localhost:3306/default</db.url>
+    </properties>
+
+    <profiles>
+                   <id>dev</id>
+            <properties>
+                <db.url>jdbc:mysql://localhost:3306/dev</db.url>
+            </properties>
+        </profile>
+        <profile>
+            <id>qa</id>
+            <properties>
+                <db.url>jdbc:mysql://localhost:3306/a</db.url>
+            </properties>
+        </profile>
+        <profile>
+            <id>prod</id>
+            <properties>
+                <db.url>jdbc:mysql://localhost:3306/prod</db.url>
+            </properties>
+        </profile>
+    </profiles>
+</project>
